@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Database - لوحة التحكم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-database"></i>
+                <h1>Cloud DB</h1>
+            </div>
+            
+            <nav class="nav">
+                <ul>
+                    <li><a href="#dashboard" class="active"><i class="fas fa-tachometer-alt"></i> الرئيسية</a></li>
+                    <li><a href="#sites"><i class="fas fa-globe"></i> مواقعي</a></li>
+                    <li><a href="#data"><i class="fas fa-table"></i> البيانات</a></li>
+                    <li><a href="#api-keys"><i class="fas fa-key"></i> مفاتيح API</a></li>
+                    <li><a href="#settings"><i class="fas fa-cog"></i> الإعدادات</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-info">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name" id="userName">جار التحميل...</span>
+                    <span class="user-email" id="userEmail"></span>
+                </div>
+                <button id="logoutBtn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- شريط العنوان -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="pageTitle">الرئيسية</h2>
+                </div>
+                <div class="header-right">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- الصفحات -->
+            <div class="pages">
+                <!-- صفحة الرئيسية -->
+                <div id="dashboard" class="page active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalSites">0</h3>
+                                <p>المواقع</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalData">0</h3>
+                                <p>عنصر بيانات</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-hdd"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalStorage">0 MB</h3>
+                                <p>التخزين</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalRequests">0</h3>
+                                <p>الطلبات</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-sites">
+                        <h3>المواقع الحديثة</h3>
+                        <div class="table-container">
+                            <table id="recentSitesTable">
+                                <thead>
+                                    <tr>
+                                        <th>الاسم</th>
+                                        <th>النطاق</th>
+                                        <th>تاريخ الإنشاء</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- سيتم ملؤها بالجافاسكريبت -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>إجراءات سريعة</h3>
+                        <div class="actions-grid">
+                            <button class="action-btn" onclick="showCreateSiteModal()">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>إضافة موقع جديد</span>
+                            </button>
+                            <button class="action-btn" onclick="showApiKeyModal()">
+                                <i class="fas fa-key"></i>
+                                <span>إنشاء مفتاح API</span>
+                            </button>
+                            <button class="action-btn" onclick="backupData()">
+                                <i class="fas fa-download"></i>
+                                <span>نسخ احتياطي</span>
+                            </button>
+                            <button class="action-btn" onclick="showDocumentation()">
+                                <i class="fas fa-book"></i>
+                                <span>الوثائق</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صفحة المواقع -->
+                <div id="sites" class="page">
+                    <div class="page-header">
+                        <h3>إدارة المواقع</h3>
+                        <button class="btn-primary" onclick="showCreateSiteModal()">
+                            <i class="fas fa-plus"></i> إضافة موقع
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="sitesTable">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>النطاق</th>
+                                    <th>المجموعات</th>
+                                    <th>الطلبات</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- سيتم ملؤها بالجافاسكريبت -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- صفحة البيانات -->
+                <div id="data" class="page">
+                    <div class="page-header">
+                        <h3>إدارة البيانات</h3>
+                        <div class="data-controls">
+                            <select id="siteSelect" onchange="loadSiteCollections()">
+                                <option value="">اختر موقع...</option>
+                            </select>
+                            <select id="collectionSelect" onchange="loadCollectionData()">
+                                <option value="">اختر مجموعة...</option>
+                            </select>
+                            <button class="btn-primary" onclick="showAddDataModal()">
+                                <i class="fas fa-plus"></i> إضافة بيانات
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="data-table-container">
+                        <table id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>البيانات</th>
+                                    <th>تاريخ الإنشاء</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- سيتم ملؤها بالجافاسكريبت -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- صفحة مفاتيح API -->
+                <div id="api-keys" class="page">
+                    <div class="page-header">
+                        <h3>مفاتيح API</h3>
+                        <button class="btn-primary" onclick="showApiKeyModal()">
+                            <i class="fas fa-plus"></i> إنشاء مفتاح جديد
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="apiKeysTable">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>المفتاح</th>
+                                    <th>تاريخ الإنشاء</th>
+                                    <th>آخر استخدام</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- سيتم ملؤها بالجافاسكريبت -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- صفحة الإعدادات -->
+                <div id="settings" class="page">
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3><i class="fas fa-user-cog"></i> إعدادات الحساب</h3>
+                            <form id="profileForm">
+                                <div class="form-group">
+                                    <label>الاسم</label>
+                                    <input type="text" id="userNameInput" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>البريد الإلكتروني</label>
+                                    <input type="email" id="userEmailInput" required>
+                                </div>
+                                <button type="submit" class="btn-primary">حفظ التغييرات</button>
+                            </form>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h3><i class="fas fa-shield-alt"></i> الأمان</h3>
+                            <form id="passwordForm">
+                                <div class="form-group">
+                                    <label>كلمة المرور الحالية</label>
+                                    <input type="password" id="currentPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>كلمة المرور الجديدة</label>
+                                    <input type="password" id="newPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>تأكيد كلمة المرور الجديدة</label>
+                                    <input type="password" id="confirmPassword" required>
+                                </div>
+                                <button type="submit" class="btn-primary">تغيير كلمة المرور</button>
+                            </form>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h3><i class="fas fa-bell"></i> الإشعارات</h3>
+                            <div class="checkbox-group">
+                                <label>
+                                    <input type="checkbox" id="emailNotifications" checked>
+                                    إشعارات البريد الإلكتروني
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="siteAlerts" checked>
+                                    تنبيهات الموقع
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="backupReminders">
+                                    تذكير النسخ الاحتياطي
+                                </label>
+                            </div>
+                            <button class="btn-primary" onclick="saveNotificationSettings()">حفظ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal للإنشاء -->
+    <div id="createSiteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة موقع جديد</h3>
+                <button class="close-modal" onclick="closeModal('createSiteModal')">&times;</button>
+            </div>
+            <form id="createSiteForm">
+                <div class="form-group">
+                    <label>اسم الموقع</label>
+                    <input type="text" id="siteName" required placeholder="مثال: متجري الإلكتروني">
+                </div>
+                <div class="form-group">
+                    <label>نطاق الموقع</label>
+                    <input type="url" id="siteDomain" required placeholder="https://example.com">
+                </div>
+                <div class="form-group">
+                    <label>وصف الموقع (اختياري)</label>
+                    <textarea id="siteDescription" rows="3" placeholder="وصف مختصر عن الموقع..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('createSiteModal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">إنشاء الموقع</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal لمفتاح API -->
+    <div id="apiKeyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إنشاء مفتاح API جديد</h3>
+                <button class="close-modal" onclick="closeModal('apiKeyModal')">&times;</button>
+            </div>
+            <form id="createApiKeyForm">
+                <div class="form-group">
+                    <label>اسم المفتاح</label>
+                    <input type="text" id="apiKeyName" required placeholder="مثال: مفتاح الموقع الرئيسي">
+                </div>
+                <div id="apiKeyResult" class="api-key-result" style="display: none;">
+                    <div class="alert alert-success">
+                        <i class="fas fa-key"></i>
+                        <strong>تم إنشاء المفتاح بنجاح!</strong>
+                        <p id="generatedApiKey"></p>
+                        <small class="warning">⚠️ احفظ هذا المفتاح الآن. لن تتمكن من رؤيته مرة أخرى.</small>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="copyApiKey()">
+                        <i class="fas fa-copy"></i> نسخ المفتاح
+                    </button>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('apiKeyModal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">إنشاء المفتاح</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal إضافة بيانات -->
+    <div id="addDataModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة بيانات جديدة</h3>
+                <button class="close-modal" onclick="closeModal('addDataModal')">&times;</button>
+            </div>
+            <form id="addDataForm">
+                <div class="form-group">
+                    <label>المجموعة</label>
+                    <input type="text" id="dataCollection" required placeholder="مثال: products">
+                </div>
+                <div class="form-group">
+                    <label>البيانات (JSON)</label>
+                    <textarea id="dataJson" rows="6" required placeholder='{"name": "منتج", "price": 100}'></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addDataModal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">حفظ البيانات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "cloud-database-server",
+  "version": "1.0.0",
+  "description": "نظام قاعدة بيانات سحابي للمواقع",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest",
+    "backup": "node scripts/backup.js",
+    "cleanup": "node scripts/cleanup.js"
+  },
+  "keywords": ["cloud-database", "backend", "api"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0",
+    "helmet": "^7.0.0",
+    "compression": "^1.7.4",
+    "express-rate-limit": "^6.7.0",
+    "uuid": "^9.0.0",
+    "winston": "^3.8.2",
+    "moment": "^2.29.4",
+    "joi": "^17.9.0",
+    "node-cron": "^3.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22",
+    "jest": "^29.5.0"
+  }
+}
